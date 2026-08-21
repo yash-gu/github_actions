@@ -8,20 +8,56 @@ on:
   workflow_dispatch:
 
 jobs:
-  demo-job:
+  system-info:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Step 1 - First step
-        run: echo "Executing step 1..."
-
-      - name: Failed step
+      - name: Print OS name and kernel version
         run: |
-          echo "Executing step..."
-          # exit 1  # Uncomment to simulate failure
+          echo "OS Name:"
+          cat /etc/os-release
+          echo "Kernel Version:"
+          uname -r
 
-      - name: Next step
-        run: echo "Executing next step..."
+      - name: Print free disk space
+        run: df -h
+
+      - name: Print current date and time
+        run: date
+
+      - name: Install tree package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tree
+
+      - name: Display home directory folder structure
+        run: tree -L 2 $HOME
+
+  tool-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install jq package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq
+
+      - name: Create report.json
+        run: |
+          cat << 'EOF' > report.json
+          {
+            "status": "success",
+            "environment": "github-actions",
+            "build_number": 42
+          }
+          EOF
+
+      - name: Read value from report.json using jq
+        run: jq '.status' report.json
+
+      - name: Print tool versions
+        run: |
+          python3 --version
+          git --version
+          jq --version
+
+      - name: Complete report
+        run: echo "Report complete"
