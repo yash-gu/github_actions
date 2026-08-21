@@ -1,12 +1,6 @@
 name: Building Blocks
 
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-  workflow_dispatch:
-
+on: push
 jobs:
   system-info:
     runs-on: ubuntu-latest
