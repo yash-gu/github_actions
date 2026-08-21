@@ -1,0 +1,27 @@
+name: Building Blocks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  demo-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Step 1 - First step
+        run: echo "Executing step 1..."
+
+      - name: Failed step
+        run: |
+          echo "Executing step..."
+          # exit 1  # Uncomment to simulate failure
+
+      - name: Next step
+        run: echo "Executing next step..."
